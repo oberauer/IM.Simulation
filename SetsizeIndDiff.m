@@ -329,7 +329,7 @@ D.GroupPar = GroupPar;
 save IMSim.SetsizeIndDiff.mat
 
 if E.saveResults == 1
-    fid = fopen([pwd(), '\dat\IMSim.SetsizeIndDiff.dat]', 'w');
+    fid = fopen([pwd(), '\dat\IMSim.SetsizeIndDiff.dat'], 'w');
     for group = 1:E.ngroups
         for id = 1:E.nsubj
             for setsize = 1:E.maxsetsize
@@ -342,7 +342,7 @@ if E.saveResults == 1
     fclose(fid);
     
     % save individual parameters
-    fid = fopen('IMSim.SetsizeIndDiff.Parms.dat', 'w');
+    fid = fopen([pwd(), '\dat\IMSim.SetsizeIndDiff.Parms.dat'], 'w');
     for ii = 1:length(C.indVar), fprintf(fid, '%s ', C.indVar{ii}); end   % parameter names as column labels in first row
     fprintf(fid, '\n');
     for id = 1:size(Parms,1)  % goes across all groups and individuals within groups
