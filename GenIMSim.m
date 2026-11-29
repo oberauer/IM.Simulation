@@ -64,15 +64,15 @@ model = 1;  % 1 = IMSim
 % 50 = SetsizeCD from Archive 2026.3.rapidConsolidation
 
 saveResults = 1;
-Exp = 13;
+Exp = 5;
 Setsize = 6;  % default value (can be overwritten later)
 fitMM = 1;   % fit mixture model?
 fitIMSim = 0; % fit IM?
 
 %%% Experimental Constants/Defaults
 
-E.ntrials = 200;     % number of trials to run per subject and condition
-E.nsubj = 200;       % number of subjects
+E.ntrials = 20;     % number of trials to run per subject and condition
+E.nsubj = 20;       % number of subjects
 E.ngroups = 1;       % number of groups of subjects
 E.material = 1;      % 1 = features on a continuous circular dimension (e.g., color wheel); 2 = highly distinct features; 3 = orientations with 180 degree scale
 E.targetDim = 1;     % feature dimension of the target stimuli: 1 = color, 2 = orientation, 3 = spatial location
@@ -88,6 +88,7 @@ E.presentation = 1;  % 1 = simultaneous, 2 = sequential
 E.nfeat = 1;         % number of features of each object that need to be remembered
 E.layout = 1;        % 1 = spatially distributed on a virtual circle, 2 = all centrally presented
 E.PreRetro = 2;      % 1 = pre-cue, 2 = retro-cue
+E.cuevalidity = 1;   % default: 100% valid cues
 E.CTI = [0, 1, 1, 0.5, 0, 1]; % cue-target interval for no-cue, valid cue, invalid cue, refreshing, delay of response selection, multi-cueing
 E.CQI = [0, 1, 1, 0,   1, 1]; % cue-question interval for no-cue, valid cue, invalid cue, refreshing, delay of response selection, multi-cueing
 E.RI = 1;            % retention interval up to onset of the cue (default setting)
@@ -184,7 +185,7 @@ if Exp == 1, D = SetsizeSPC(Model, 1, Setsize, 0); end  % sequential presentatio
 if Exp == 2, D = SetsizeSPC(Model, 2, Setsize, 0); end  % sequential presentation, continuous reproduction with serial-position effects
 if Exp == 3, D = SetsizeSerialRecall(Model, Setsize); end
 if Exp == 4, D = SimSeqAlphaCDA(Model, Setsize); end % sequential or simultaneous presentation, CDA and Alpha power suppression
-if Exp == 5, D = SetsizeRI(Model, 1, [1:6], fitMM, fitIMSim); end  % set size and retention-interval variation (3rd argument: Setsizes)
+if Exp == 5, D = SetsizeRI(Model, [1,2,4,6], 3); end  % set size and retention-interval variation (2nd argument: Setsizes, 3rd: material)
 if Exp == 6, D = SimSeq(Model, fitMM); end % sequential/simultaneous encoding of 2 objects with 2 features
 if Exp == 7, D = SimSeqPresentationRate(Model, P.cRate, fitMM); end % simultaneous encoding vs. sequential encoding with varying presentation rates (2nd parameter: consolidation rate)
 if Exp == 8, P.cStrength = 0.6; D = SimSeqPresentationRate(Model, P.cRate, fitMM); end  % with P.cStrength for Prolific participants

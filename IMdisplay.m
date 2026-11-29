@@ -13,8 +13,13 @@ if E.test == 1   % continuous reproduction
     CWcolor = randperm(C.nstim,1);  % color of the color wheel closest to the target location at test
     if E.wheel == 1
         [Map, eraseFX] = UpdateFX(Map, 1);  % reset of target feature map because a new stimulus belonging to that feature map (ie, the color wheel) is attended
-        targetLocAngle = find(C.location(L(1),:) == max(C.location(L(1),:)));
-        Testdisplay = circshift(C.CW, [targetLocAngle, CWcolor]);
+        if E.material == 1
+            targetLocAngle = find(C.location(L(1),:) == max(C.location(L(1),:)));
+            Testdisplay = circshift(C.CW, [targetLocAngle, CWcolor]);
+        end
+        if E.material == 3
+           Testdisplay = C.location(L(1),:)' * C.CW(CWcolor,:); % a single oriented bar in a random starting orientation. Use C.CW because it is at a distance from the target stimuli
+        end
     else
         eraseFX = 0;
     end
