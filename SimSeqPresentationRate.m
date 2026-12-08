@@ -60,7 +60,7 @@ for id = 1:E.nsubj
     for simseq = 1:2
         E.presentation = simseq;
 
-        for iii = 1:length(InterItemInterval)   % 1 = simultaneous, 2+ = sequential
+        for iii = 1:length(InterItemInterval)  
 
             if simseq == 2
                 E.ISI = InterItemInterval(iii); E.RI = 0; 
@@ -250,7 +250,7 @@ D.MRT = MRT;
 D.meanCtime = meanCtime;
 
 
-% Plot Mixture Model Parameters over Setsize
+% Plot Mixture Model Parameters over Inter-Item Interval/RI
 if fitMM
     MMPm = 1 - MMtranspos - MMguessing;
     %meanMMPm = squeeze(mean(MMPm,1));
@@ -319,7 +319,7 @@ disp(mean(AllParmsXT));
 
 %%% Save results
 if E.saveResults == 1
-    fid = fopen([pwd(), '\dat\IMSim.SimSeqPresentationTime.dat'], 'w');
+    fid = fopen([pwd(), '\dat\IMSim.SimSeqPresentationTime_', num2str(cRate), '.dat'], 'w');
     for id = 1:E.nsubj
         for simseq = 1:2
             for iii = 1:length(InterItemInterval)
@@ -330,6 +330,18 @@ if E.saveResults == 1
                 end
             end
         end
+    end
+    fclose(fid);
+
+    % save individual parameters
+    fid = fopen([pwd(), '\dat\IMSim.SimSeqPresTime_', num2str(cRate), '.Parms.dat'], 'w');
+    for ii = 1:length(C.indVar), fprintf(fid, '%s ', C.indVar{ii}); end   % parameter names as column labels in first row
+    fprintf(fid, '\n');
+    for id = 1:size(ParX,1)  % goes across individuals
+        for ii = 1:length(C.indVar)
+            fprintf(fid, '%d ', ParX(id, ii));
+        end
+        fprintf(fid, '\n');
     end
     fclose(fid);
 end
