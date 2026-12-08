@@ -124,13 +124,13 @@ C.eraseFXbyCue = 0;       % 0 = retro-cue does not erase FX; 1 = retro-cue erase
 
 P.kappaf_feat = 25;  % precision of original stimuli (in the sensory layer), which is also the feature precision in the focus of attention, for content features
 P.kappa_feat = 25;   % mean precision of categories, for content features
-P.kappaf_ctx = 25;   % precision of original stimuli, and the focus of attention, for context (needs to be fairly high, otherwise CW intrusion becomes too big)
+P.kappaf_ctx = 35;   % precision of original stimuli, and the focus of attention, for context (needs to be fairly high, otherwise CW intrusion becomes too big)
 P.kappa_ctx = 25;
 P.kappaCatSD = 3;    % 3 SD of precision values of categories (variability across categories)
 P.mCatSD = 5;        % 5 SD of deviation of category center from equal spacing
 P.delta = 0.8;       % proportion of committed binding units that remain committed, and weights that remain, upon encoding of each new item
 P.pMax = 1.0;        % the initial proportion of binding units recruited 
-P.pBase = 0.4;       % .30 minimal (base) strength of bindings (lower asymptote)
+P.pBase = 0.5;       % .30 minimal (base) strength of bindings (lower asymptote)
 P.keepFocus = 0.3;   % probability of keeping the last-presented item in the FoA until test
 P.a = 0.1;           % strength of item memory - implemented as "C.locationnoise" in CreateStimuli: all location cues receive some baseline activation
 P.nb = 100;          % number of units in the binding layer
