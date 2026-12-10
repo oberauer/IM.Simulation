@@ -248,6 +248,7 @@ D.MdevobsOut = MdevobsOut;
 D.Mdevobs1 = Mdevobs1;
 D.MRT = MRT;
 D.meanCtime = meanCtime;
+D.ParX = ParX; 
 
 
 % Plot Mixture Model Parameters over Setsize
@@ -296,18 +297,22 @@ RIvarSim = zeros(E.nsubj, 1);  % variance in the individual mean error over RI
 for id = 1:E.nsubj
     RIvarSim(id,:) = var(meanDevSim(id,:));
 end
+
+meanDevSim1 = squeeze(mean(MdevobsIn(:,1,:,:),4));  % select simultaneous, average over input positions
+RIslopeSim = meanDevSim1(:,end) - meanDevSim1(:,1);  % longest minus shortest presentation rate
+
 meanDevSeq1 = squeeze(MdevobsIn(:,2,:,1));  % select sequential, select first input position
 RIslopeSeq1 = meanDevSeq1(:,end) - meanDevSeq1(:,1);  % longest minus shortest presentation rate
 
-ParmsPlus = [ParX, RIvarSim, RIslopeSeq1];
+ParmsPlus = [ParX, RIvarSim, RIslopeSim, RIslopeSeq1];
 corrX = corrcoef(ParmsPlus);
-varnames = [C.indVar, {'Sim: Var. over RI', 'Seq: Slope at 1'}];
+varnames = [C.indVar, {'Sim: Var. over RI', 'Sim: Slope', 'Seq: Slope at 1'}];
 corrXT = array2table(round(corrX, 2), 'VariableNames', varnames, ...
     'RowNames', varnames);
 disp(corrXT);
 
 AverageVarSim = mean(RIvarSim);
-GoodParms = ParmsPlus((RIvarSim < AverageVarSim) .* (RIslopeSeq1 < 10) == 1, :); 
+GoodParms = ParmsPlus((RIvarSim < AverageVarSim) .* (RIslopeSim < 5) .* (RIslopeSeq1 > 10) == 1, :); 
 GoodParmsXT = array2table(round(GoodParms,3), 'VariableNames', varnames); 
 AllParmsXT = array2table(round(ParmsPlus,3), 'VariableNames', varnames); 
 disp(GoodParmsXT);
@@ -319,7 +324,7 @@ disp(mean(AllParmsXT));
 
 %%% Save results
 if E.saveResults == 1
-    fid = fopen([pwd(), '\dat\IMSim.SimSeqPresentationTime.dat'], 'w');
+    fid = fopen([pwd(), '\dat\IMSim.SimSeqPresentationTime_', num2str(cRate), '.dat'], 'w');
     for id = 1:E.nsubj
         for simseq = 1:2
             for iii = 1:length(InterItemInterval)
