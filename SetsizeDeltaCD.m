@@ -185,7 +185,7 @@ D.PC = PC;
 D.Pyes = Pyes;
 D.RT = RT;
 D.PyesXDelta = PyesXDelta;
-D.PyesXDcount = D.PyesXDcount;
+D.PyesXDcount = PyesXDcount;
 
 %%% Save results
 if E.saveResults == 1
