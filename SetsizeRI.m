@@ -1,12 +1,27 @@
-function D = SetsizeRI(Model, Setsizes, material)
+function D = SetsizeRI(Model, Experiment)
 % Simulation of Set-size and retention-interval effects in continuous
-% reproduction: Pertzov et al., 2017
+% reproduction: 
+% Experiment = 1: Pertzov et al., 2017
+% Experiment = 2: Tomic & Bays, 2024
 
 global P
 global E
 global C
 
-RI = [0.1, 1, 2, 3]; % Delays in Pertzov et al., 2017
+if Experiment == 1
+    Setsizes = [1, 2, 4, 6]; % Set sizes in Pertzov et al., 2017
+    RI = [0.1, 1, 2, 3]; % Delays in Pertzov et al., 2017
+    E.material = 3; % orientations
+    E.mask = 1; 
+end
+if Experiment == 2  % Tomic & Bays, 2024, eLIFE
+    Setsizes = [1, 4, 10];
+    RI = [0, 0.1, 0.2, 0.4, 1.0];
+    E.material = 3; 
+    E.mask = 0; 
+    E.prestime = 0.2;
+end
+
 E.maxsetsize = max(Setsizes); 
 E.material = material;   
 if nargin < 3, E.material = 3; end % default: oriented bars, as in Pertzov et al., 2017

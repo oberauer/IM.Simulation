@@ -248,6 +248,7 @@ D.MdevobsOut = MdevobsOut;
 D.Mdevobs1 = Mdevobs1;
 D.MRT = MRT;
 D.meanCtime = meanCtime;
+D.ParX = ParX; 
 
 
 % Plot Mixture Model Parameters over Inter-Item Interval/RI

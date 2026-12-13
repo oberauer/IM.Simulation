@@ -51,6 +51,7 @@ model = 1;  % 1 = IMSim
 % 36: Dual-task consolidation (Nieuwenstein & Wyble, 2015)
 % 37: Dual-task consolidation (Stevanovski & Jolicoeur, 2007)
 % 38: Discrete whole report, number of correct responses (Adam et al., 2017)
+% 39: Continuous reproduction, sensory memory (Tomic & Bays, 2024)
 
 % 40 = Test retro-cue mechanisms individually
 % 41 = Test retro-cue mechanisms fully crossed, for single and dual retro-cue
@@ -185,7 +186,7 @@ if Exp == 1, D = SetsizeSPC(Model, 1, Setsize, 0); end  % sequential presentatio
 if Exp == 2, D = SetsizeSPC(Model, 2, Setsize, 0); end  % sequential presentation, continuous reproduction with serial-position effects
 if Exp == 3, D = SetsizeSerialRecall(Model, Setsize); end
 if Exp == 4, D = SimSeqAlphaCDA(Model, Setsize); end % sequential or simultaneous presentation, CDA and Alpha power suppression
-if Exp == 5, D = SetsizeRI(Model, [1,2,4,6], 3); end  % set size and retention-interval variation (2nd argument: Setsizes, 3rd: material)
+if Exp == 5, D = SetsizeRI(Model, 1); end  % set size and retention-interval variation (2nd argument: Experiment: 1 = Pertzov et al., 2017; 2 = Tomic & Bays, 2024)
 if Exp == 6, D = SimSeq(Model, fitMM); end % sequential/simultaneous encoding of 2 objects with 2 features
 if Exp == 7, D = SimSeqPresentationRate(Model, P.cRate, fitMM); end % simultaneous encoding vs. sequential encoding with varying presentation rates (2nd parameter: consolidation rate)
 if Exp == 8, P.cStrength = 0.6; D = SimSeqPresentationRate(Model, P.cRate, fitMM); end  % with P.cStrength for Prolific participants
@@ -219,6 +220,8 @@ if Exp == 35, D = ROC(Model, 3); end  % reconstruction of ROC curves from change
 if Exp == 36, D = DualTaskConsolidation(1); end  % Nieuwenstein & Wyble (2015); argument = feature overlap between memory and decision stimuli
 if Exp == 37, D = DualTaskSetsizePRP(0); end  % Stevanovski & Jolicoeur (2007); argument = feature overlap between memory and decision stimuli
 if Exp == 38, D = DiscreteWholeReport(Model); end    % Adam et al. (2017, APP)
+if Exp == 39, D = SetsizeRI(Model, 2); end  % set size and retention-interval variation (2nd argument: Experiment: 1 = Pertzov et al., 2017; 2 = Tomic & Bays, 2024)
+
 
 
 if Exp == 40, D = RetroCueSeparateMechanisms(Model, [1:7], 1:2, 1:3, 0); end  % Retro-cue exploration. Arguments are Mechanisms, Tasks (1=CR, 2=CD), Cueing conditions (1=neutral, 2=valid, 3=invalid)
