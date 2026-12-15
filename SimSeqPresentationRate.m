@@ -1,4 +1,4 @@
-function D = SimSeqPresentationRate(Model, cRate, fitMM)
+function D = SimSeqPresentationRate(Model, cStrength, fitMM)
 % Simulation of sequential vs. simultaneous presentation, continuous reproduction
 % Varying the presentation rate for sequential presentation, and
 % correspondingly, the RI for simultaneous presentation (as in Jacob's
@@ -15,7 +15,7 @@ E.prestime = 0.15;
 E.MaskSOA = 0.15;  %
 setsize = 4;
 E.outsize = setsize;
-P.cRate = cRate;
+P.cStrength = cStrength;
 InterItemInterval = [0.2, 0.3, 0.4, 0.6, 1] - E.prestime;
 
 option = optimset('Display','off','TolFun',1e-10, 'FunValCheck','on', 'MaxIter', 2000);
@@ -323,7 +323,7 @@ disp(mean(AllParmsXT));
 
 %%% Save results
 if E.saveResults == 1
-    fid = fopen([pwd(), '\dat\IMSim.SimSeqPresentationTime_', num2str(cRate), '.dat'], 'w');
+    fid = fopen([pwd(), '\dat\IMSim.SimSeqPresentationTime_', num2str(cStrength), '.dat'], 'w');
     for id = 1:E.nsubj
         for simseq = 1:2
             for iii = 1:length(InterItemInterval)
@@ -338,7 +338,7 @@ if E.saveResults == 1
     fclose(fid);
 
     % save individual parameters
-    fid = fopen([pwd(), '\dat\IMSim.SimSeqPresTime_', num2str(cRate), '.Parms.dat'], 'w');
+    fid = fopen([pwd(), '\dat\IMSim.SimSeqPresTime_', num2str(cStrength), '.Parms.dat'], 'w');
     for ii = 1:length(C.indVar), fprintf(fid, '%s ', C.indVar{ii}); end   % parameter names as column labels in first row
     fprintf(fid, '\n');
     for id = 1:size(ParX,1)  % goes across individuals

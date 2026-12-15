@@ -65,7 +65,7 @@ model = 1;  % 1 = IMSim
 % 50 = SetsizeCD from Archive 2026.3.rapidConsolidation
 
 saveResults = 1;
-Exp = 29;
+Exp = 8;
 Setsize = 6;  % default value (can be overwritten later)
 fitMM = 1;   % fit mixture model?
 fitIMSim = 0; % fit IM?
@@ -188,8 +188,8 @@ if Exp == 3, D = SetsizeSerialRecall(Model, Setsize); end
 if Exp == 4, D = SimSeqAlphaCDA(Model, Setsize); end % sequential or simultaneous presentation, CDA and Alpha power suppression
 if Exp == 5, D = SetsizeRI(Model, 1); end  % set size and retention-interval variation (2nd argument: Experiment: 1 = Pertzov et al., 2017; 2 = Tomic & Bays, 2024)
 if Exp == 6, D = SimSeq(Model, fitMM); end % sequential/simultaneous encoding of 2 objects with 2 features
-if Exp == 7, D = SimSeqPresentationRate(Model, P.cRate, fitMM); end % simultaneous encoding vs. sequential encoding with varying presentation rates (2nd parameter: consolidation rate)
-if Exp == 8, P.cStrength = 0.6; D = SimSeqPresentationRate(Model, P.cRate, fitMM); end  % with P.cStrength for Prolific participants
+if Exp == 7, D = SimSeqPresentationRate(Model, P.cStrength, fitMM); end % simultaneous encoding vs. sequential encoding with varying presentation rates (2nd parameter: consolidation rate)
+if Exp == 8, D = SimSeqPresentationRate(Model, 0.6, fitMM); end  % with P.cStrength for Prolific participants
 if Exp == 9, P.cStrength = 0.6; D = TwoArrayISI; end    % two successive arrays with varying set sizes, varying inter-array interval, with P.cStrength for Prolific participants
 if Exp == 10, D = Consolidation(Model, fitMM); end % consolidation time with SOA variation
 if Exp == 11, D = SetsizeMaskSOA(Model, fitMM); end  % Bays et al. (2011)
