@@ -146,7 +146,7 @@ if E.saveResults == 1
         for setsize = 1:E.maxsetsize
             for ri = 1:length(RI)
                 fprintf(fid, '%d %d %d %d  ', id, setsize, RI(ri), Mdevobs(id, ri, setsize));
-                for ii = 1:length(indVar)
+                for ii = 1:length(C.indVar)
                     fprintf(fid, '%d ', ParX(id, ii));
                 end                
                 fprintf(fid, '\n');
