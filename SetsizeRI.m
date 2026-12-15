@@ -12,13 +12,13 @@ if Experiment == 1
     Setsizes = [1, 2, 4, 6]; % Set sizes in Pertzov et al., 2017
     RI = [0.1, 1, 2, 3]; % Delays in Pertzov et al., 2017
     E.material = 3; % orientations
-    E.mask = 1; 
+    E.wheel = 1;
 end
 if Experiment == 2  % Tomic & Bays, 2024, eLIFE
     Setsizes = [1, 4, 10];
     RI = [0, 0.1, 0.2, 0.4, 1.0];
     E.material = 3; 
-    E.mask = 0; 
+    E.wheel = 0; 
     E.prestime = 0.2;
 end
 
