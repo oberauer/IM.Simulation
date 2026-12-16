@@ -1,4 +1,4 @@
-function D = SimSeqPresentationRate(Model, cStrength, fitMM)
+function D = SimSeqPresentationRate(Model, cStrength, forward, fitMM)
 % Simulation of sequential vs. simultaneous presentation, continuous reproduction
 % Varying the presentation rate for sequential presentation, and
 % correspondingly, the RI for simultaneous presentation (as in Jacob's
@@ -10,11 +10,11 @@ global C
 
 if ~exist('fitMM'), fitMM = 0; end
 
-%E.mask = 1;
 E.prestime = 0.15; 
 E.MaskSOA = 0.15;  %
 setsize = 4;
 E.outsize = setsize;
+E.forwardrecall = forward; 
 P.cStrength = cStrength;
 InterItemInterval = [0.2, 0.3, 0.4, 0.6, 1] - E.prestime;
 
