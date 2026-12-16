@@ -236,7 +236,7 @@ if fitMM
     D.MMpm = MMpm;
     D.MMguessing = MMguessing;
     D.MMtranspos = MMtranspos;
-    D.MMcwattraction = D.MMcwattraction;
+    D.MMcwattraction = MMcwattraction;
 end
 
 %%% Save results
