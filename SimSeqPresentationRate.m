@@ -323,7 +323,7 @@ disp(mean(AllParmsXT));
 
 %%% Save results
 if E.saveResults == 1
-    fid = fopen([pwd(), '\dat\IMSim.SimSeqPresentationTime_', num2str(cStrength), '.dat'], 'w');
+    fid = fopen([pwd(), '\dat\IMSim.SimSeqPresentationTime_', num2str(cStrength), '_', num2str(forward), '.dat'], 'w');
     for id = 1:E.nsubj
         for simseq = 1:2
             for iii = 1:length(InterItemInterval)
@@ -338,7 +338,7 @@ if E.saveResults == 1
     fclose(fid);
 
     % save individual parameters
-    fid = fopen([pwd(), '\dat\IMSim.SimSeqPresTime_', num2str(cStrength), '.Parms.dat'], 'w');
+    fid = fopen([pwd(), '\dat\IMSim.SimSeqPresTime_', num2str(cStrength), '_', num2str(forward), '.Parms.dat'], 'w');
     for ii = 1:length(C.indVar), fprintf(fid, '%s ', C.indVar{ii}); end   % parameter names as column labels in first row
     fprintf(fid, '\n');
     for id = 1:size(ParX,1)  % goes across individuals
