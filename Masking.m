@@ -163,7 +163,7 @@ if E.saveResults == 1
     for id = 1:E.nsubj
         for soaIdx = 1:length(SOA)
             fprintf(fid, '%d %d %d %5.3f %d \n', id, soaIdx, Mdevobs(id, soaIdx), CircSD(id, soaIdx), DevFromMask(id, soaIdx));
-            if (fitMM == 1), fprintf(fid, '%d %d %d %d', MMtranspos(id, soaIdx), MMguessing(id, soaIdx), MMcwattraction(id, soaIdx), MMSD(id, soaIdx)); end
+            if (fitMM == 1), fprintf(fid, '%d %d %d', MMtranspos(id, soaIdx), MMguessing(id, soaIdx), MMSD(id, soaIdx)); end
         end
     end
     fclose(fid);
